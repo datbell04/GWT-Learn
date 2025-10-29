@@ -1,0 +1,13 @@
+<component name="libraryTable">
+  <library name="lib">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/war/WEB-INF/lib/mgwt-2.0.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/war/WEB-INF/lib/gwt-servlet.jar!/" />
+      <root url="jar://$PROJECT_DIR$/war/WEB-INF/lib/gwtbootstrap3-0.9.4.jar!/" />
+      <root url="jar://$PROJECT_DIR$/war/WEB-INF/lib/gwtbootstrap3-extras-0.9.4.jar!/" />
+      <root url="jar://$PROJECT_DIR$/war/WEB-INF/lib/servlet-api-2.5.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -1,6 +1,19 @@
 package com.hello.client.activities;
 
 import com.google.gwt.place.shared.PlaceHistoryMapper;
+import com.google.gwt.place.shared.WithTokenizers;
+import com.hello.client.activities.home.HomePlace;
+import com.hello.client.activities.subject.SubjectPlace;
+import com.hello.client.activities.course.CoursePlace;
+import com.hello.client.activities.download.DownloadPlace;
+import com.hello.client.activities.upload.UploadPlace;
 
-public interface MyPlaceHistoryMapper extends PlaceHistoryMapper {
-}
+
+@WithTokenizers({
+    HomePlace.Tokenizer.class,
+    SubjectPlace.Tokenizer.class,
+    CoursePlace.Tokenizer.class,
+    UploadPlace.Tokenizer.class,
+    DownloadPlace.Tokenizer.class
+})
+public interface MyPlaceHistoryMapper extends PlaceHistoryMapper {}

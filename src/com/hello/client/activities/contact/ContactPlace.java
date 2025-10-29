@@ -1,29 +1,18 @@
-package com.hello.client.activities.contact;
+package com.hello.client.activities.home;
 
 import com.google.gwt.place.shared.PlaceTokenizer;
 import com.hello.client.activities.PlaceToken;
 import com.hello.client.activities.basic.BasicPlace;
-import com.hello.shared.model.User;
 
 public class ContactPlace extends BasicPlace {
 	
-	private User user;
-	
 	public ContactPlace() {
-	}
-	
-	public ContactPlace(User user) {
 		super();
-		this.user = user;
-	}
-	
-	public User getUser() {
-		return user;
 	}
 	
 	@Override
 	public String getToken() {
-		return PlaceToken.CONTACT;
+		return PlaceToken.HOME;
 	}
 	
 	public static class Tokenizer implements PlaceTokenizer<ContactPlace> {
@@ -37,5 +26,4 @@ public class ContactPlace extends BasicPlace {
             return new ContactPlace();
         }
     }
-
 }

@@ -1,0 +1,22 @@
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:b="urn:import:org.gwtbootstrap3.client.ui">
+
+    <g:HTMLPanel>
+        <b:Container fluid="true">
+            <b:Row>
+                <b:Column size="12" styleName="text-center">
+                    <b:Button ui:field="selectFieldsButton" icon="LIST" styleName="selectButton-download">Chọn trường hiển thị</b:Button>
+                    <g:SimplePanel ui:field="fieldsPanel" styleName="fields-panel-download"/>
+                </b:Column>
+            </b:Row>
+            <b:Row>
+                <b:Column size="12">
+                    <g:FlexTable ui:field="teacherTable" styleName= "table table-bordered"/>
+                </b:Column>
+                
+
+            </b:Row>
+        </b:Container>
+    </g:HTMLPanel>
+</ui:UiBinder>

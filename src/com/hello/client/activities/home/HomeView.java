@@ -1,14 +1,12 @@
 package com.hello.client.activities.home;
 
-import org.gwtbootstrap3.client.ui.Button;
-
+import java.util.List;
+import com.google.gwt.user.client.ui.FlowPanel;
 import com.hello.client.activities.basic.BasicView;
-import com.hello.shared.model.User;
+import com.hello.shared.model.Course;
 
 public interface HomeView extends BasicView {
-
-	Button getBtnSend();
-
-	User getUser();
-
+    void setSubject(String headingText);
+    void setCourses(List<Course> courses);
+    List<FlowPanel> getCourseCards();
 }

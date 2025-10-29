@@ -6,81 +6,74 @@ import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.HTMLPanel;
 import com.google.gwt.user.client.ui.Widget;
-import com.hello.client.activities.basic.widget.FooterPanel;
 import com.hello.client.activities.basic.widget.HeaderPanel;
+import com.hello.client.activities.sidebar.SideBarViewImpl;
 
 public class BasicViewImpl implements BasicView {
 
-	private BasicViewImplUiBinder basicUiBinder = GWT
-			.create(BasicViewImplUiBinder.class);
+    private BasicViewImplUiBinder basicUiBinder = GWT.create(BasicViewImplUiBinder.class);
 
-	interface BasicViewImplUiBinder extends UiBinder<Widget, Layout> {
+    interface BasicViewImplUiBinder extends UiBinder<Widget, Layout> {}
 
-	}
-	protected final Layout layout;
+    protected final Layout layout;
 
-	public static class Layout {
-		private final BasicViewImpl basicView;
-		@UiField HTMLPanel mainPanel, panelContentBasic;
-		@UiField FlowPanel containerPanel;
-		@UiField HeaderPanel headerPanel;
-		@UiField FooterPanel footerPanel;
+    public static class Layout {
+        private final BasicViewImpl basicView;
+        @UiField HTMLPanel mainPanel, panelContentBasic;
+        @UiField FlowPanel containerPanel;
+        @UiField HeaderPanel headerPanel;
+        @UiField SideBarViewImpl sidebarPanel; 
 
-		public Layout(BasicViewImpl basicView) {
-			this.basicView = basicView;
-		}
+        public Layout(BasicViewImpl basicView) {
+            this.basicView = basicView;
+        }
 
-		public Layout() {
-			this.basicView = null;
-		}
+        public Layout() {
+            this.basicView = null;
+        }
 
-		public HTMLPanel getMainPanel() {
-			return mainPanel;
-		}
+        public HTMLPanel getMainPanel() {
+            return mainPanel;
+        }
 
-		public BasicViewImpl getBasicView() {
-			return basicView;
-		}
+        public BasicViewImpl getBasicView() {
+            return basicView;
+        }
 
-		public void refreshLayout() {
+        public void refreshLayout() {}
 
-		}
+        public HTMLPanel getPanelContentBasic() {
+            return panelContentBasic;
+        }
 
-		public HTMLPanel getPanelContentBasic() {
-			return panelContentBasic;
-		}
-		
-		public FlowPanel getContainerPanel() {
-			return containerPanel;
-		}
-		
-		public HeaderPanel getHeaderPanel() {
-			return headerPanel;
-		}
-		
-		public FooterPanel getFooterPanel() {
-			return footerPanel;
-		}
-	}
-	
-	public BasicViewImpl() {
-		this.layout = new Layout(this);
-		basicUiBinder.createAndBindUi(this.layout);
-		
-	}
+        public FlowPanel getContainerPanel() {
+            return containerPanel;
+        }
 
-	@Override
-	public Widget asWidget() {
-		return layout.mainPanel;
-	}
+        public HeaderPanel getHeaderPanel() {
+            return headerPanel;
+        }
 
-	@Override
-	public Layout getLayout() {
-		return layout;
-	}
+        public SideBarViewImpl getSidebarPanel() { 
+            return sidebarPanel;
+        }
+    }
 
-	@Override
-	public void refreshView() {
-		
-	}
+    public BasicViewImpl() {
+        this.layout = new Layout(this);
+        basicUiBinder.createAndBindUi(this.layout);
+    }
+
+    @Override
+    public Widget asWidget() {
+        return layout.mainPanel;
+    }
+
+    @Override
+    public Layout getLayout() {
+        return layout;
+    }
+
+    @Override
+    public void refreshView() {}
 }

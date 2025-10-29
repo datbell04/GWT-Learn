@@ -1,0 +1,111 @@
+
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+			 xmlns:g="urn:import:com.google.gwt.user.client.ui"
+			 xmlns:gwtbootstrap3="urn:import:org.gwtbootstrap3.client.ui">
+	<ui:style>
+		.header {
+			background-color: #faf7fb;
+			padding: 10px 30px;
+			display: flex;
+			align-items: center;
+		}
+		.searchBox {
+			width: 220px;
+			margin-right: 40px;
+		}
+		.searchInput {
+			border-radius: 30px !important;
+			background: #fff;
+			border: none;
+			font-size: 15px;
+			padding-left: 10px;
+		}
+		.menuItem {
+			margin: 0 18px;
+			font-weight: 600;
+			color: #6c6c6c;
+			background: transparent;
+			border: none;
+			font-size: 16px;
+			display: flex;
+			align-items: center;
+			box-shadow: none;
+			transition: color 0.2s;
+		}
+		.menuItem.active {
+			color: #f50057;
+			border-bottom: 3px solid #f50057;
+			background: transparent;
+		}
+		.menuItem:hover {
+			color: #00bcd4;
+			background: #f0f0f0;
+			border-radius: 12px;
+		}
+		.iconBtn {
+			background: #fff;
+			border-radius: 50%;
+			margin: 0 10px;
+			padding: 6px 12px;
+			border: none;
+			box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+			font-size: 20px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: background 0.2s;
+		}
+		.iconBtn:hover {
+			background: #e0f7fa;
+		}
+		.rightSection {
+			margin-left: auto;
+			display: flex;
+			align-items: center;
+		}
+		.icon {
+			margin-right: 7px;
+			font-size: 20px;
+			vertical-align: middle;
+		}
+		.icon.video { color: #00c4cc; }
+		.icon.fire { color: #ff9800; }
+		.icon.docs { color: #f06292; }
+		.icon.search { color: #2196f3; }
+		.icon.story { color: #f50057; }
+		.icon.sun { color: #ffeb3b; }
+		.icon.cart { color: #2196f3; }
+		.loginBtn, .registerBtn {
+			font-weight: 600;
+			color: #6c6c6c;
+			background: #f5f5f5;
+			border-radius: 16px;
+			margin-left: 8px;
+			padding: 4px 16px;
+			font-size: 15px;
+			border: none;
+			transition: background 0.2s;
+		}
+		.loginBtn:hover, .registerBtn:hover {
+			background: #e0e0e0;
+		}
+	</ui:style>
+	<g:HTMLPanel ui:field="headerBackgroundPanel" styleName="{style.header}">
+		<gwtbootstrap3:InputGroup addStyleNames="{style.searchBox}">
+			<gwtbootstrap3:InputGroupAddon>🔍</gwtbootstrap3:InputGroupAddon>
+			<gwtbootstrap3:TextBox ui:field="searchBox" addStyleNames="{style.searchInput}" placeholder="Tìm kiếm..."/>
+		</gwtbootstrap3:InputGroup>
+
+		<gwtbootstrap3:Button ui:field="khoaHocBtn" addStyleNames="{style.menuItem} {style.active}">🟦 Khóa học</gwtbootstrap3:Button>
+		<gwtbootstrap3:Button ui:field="hotComboBtn" addStyleNames="{style.menuItem}">🔥 Hot combo</gwtbootstrap3:Button>
+		<gwtbootstrap3:Button ui:field="taiLieuBtn" addStyleNames="{style.menuItem}">📚 Tài liệu</gwtbootstrap3:Button>
+		<gwtbootstrap3:Button ui:field="traTuBtn" addStyleNames="{style.menuItem}">🔎 Tra từ</gwtbootstrap3:Button>
+		<g:HTMLPanel addStyleNames="{style.rightSection}">
+			<gwtbootstrap3:Button ui:field="storyBtn" addStyleNames="{style.iconBtn}">👤</gwtbootstrap3:Button>
+			<gwtbootstrap3:Button ui:field="themeBtn" addStyleNames="{style.iconBtn}">☀</gwtbootstrap3:Button>
+			<gwtbootstrap3:Button ui:field="cartBtn" addStyleNames="{style.iconBtn}">🛒</gwtbootstrap3:Button>
+			<gwtbootstrap3:Button ui:field="loginBtn" addStyleNames="{style.loginBtn}">Đăng nhập</gwtbootstrap3:Button>
+			<gwtbootstrap3:Button ui:field="registerBtn" addStyleNames="{style.registerBtn}">Đăng ký</gwtbootstrap3:Button>
+		</g:HTMLPanel>
+	</g:HTMLPanel>
+</ui:UiBinder>

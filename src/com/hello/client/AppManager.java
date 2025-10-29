@@ -14,14 +14,22 @@ import com.hello.client.activities.ClientFactoryImpl;
 import com.hello.client.activities.MyPlaceHistoryMapper;
 import com.hello.client.activities.NormalAppActivityMapper;
 import com.hello.client.activities.home.HomePlace;
-
+import com.hello.shared.rpc.SubjectServiceAsync;
+import com.hello.shared.rpc.SubjectService;
+import com.hello.shared.rpc.CourseService;
+import com.hello.shared.rpc.CourseServiceAsync;
 /**
  * Entry point classes define <code>onModuleLoad()</code>.
  */
 public class AppManager implements EntryPoint {
 	
 	public static final GreetingServiceAsync GREETING_SERVICES = GWT.create(GreetingService.class);
+	
 	public static final ClientFactory CLIENT_FACTORY = new ClientFactoryImpl();
+	
+	public static final SubjectServiceAsync SUBJECT_SERVICE = GWT.create(SubjectService.class)
+			;
+	public static final CourseServiceAsync COURSE_SERVICE = GWT.create(CourseService.class);
 	
 	public void onModuleLoad() {
 		SimplePanel display = new SimplePanel();

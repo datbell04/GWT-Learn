@@ -6,6 +6,12 @@ import com.google.gwt.place.shared.WithTokenizers;
 import com.hello.client.ClientUtils;
 import com.hello.client.activities.contact.ContactPlace;
 import com.hello.client.activities.home.HomePlace;
+import com.hello.client.activities.literature.LiteraturePlace;
+import com.hello.client.activities.subject.SubjectPlace;
+import com.hello.client.activities.course.CoursePlace;
+import com.hello.client.activities.upload.UploadPlace;
+import com.hello.client.activities.download.DownloadPlace;
+
 
 @WithTokenizers({HomePlace.Tokenizer.class, ContactPlace.Tokenizer.class })
 
@@ -23,22 +29,33 @@ public class AppPlaceHistoryMapper implements PlaceHistoryMapper {
     	this.placeHistoryMapper = placeHistoryMapper;
     }
     
+
 	@Override
 	public Place getPlace(final String token) {
-		String[] tokens = token.split(DELIMITER); 
-		ClientUtils.log("Tokens: " + tokens + " tokens.length: " + tokens.length);
-		if(tokens.length == 0) {
-			return getDefaultPlace();
-		}
-		String tokenPlace = tokens[0].trim();
-		ClientUtils.log("tokenPlace: " + tokenPlace);
-		Place nextPlace = null;
-        if (tokenPlace.indexOf(PlaceToken.CONTACT) == 0) {
-        	nextPlace = new ContactPlace();
-        } else {
-        	nextPlace = new HomePlace();
-        }
-        return nextPlace;
+	    String[] tokens = token.split(DELIMITER);
+	    if(tokens.length == 0) {
+	        return getDefaultPlace();
+	    }
+	    String tokenPlace = tokens[0].trim();
+	    Place nextPlace = null;
+	    if (tokenPlace.equals(PlaceToken.CONTACT)) {
+	        nextPlace = new ContactPlace();
+	    } else if (tokenPlace.equals("literature")) {
+	        nextPlace = new LiteraturePlace();
+	    }else if (tokenPlace.equals("dshs")) { 
+            nextPlace = new UploadPlace(tokenPlace); 
+	    }else if (tokenPlace.equals("dlds")) { 
+            nextPlace = new DownloadPlace(tokenPlace); 
+	    }	    else if (tokens.length == 1) {
+
+	        nextPlace = new SubjectPlace(tokenPlace);
+	    } else if (tokens.length == 2) {
+
+	        nextPlace = new CoursePlace(tokens[0], tokens[1]);
+	    } else {
+	        nextPlace = new HomePlace();
+	    }
+	    return nextPlace;
 	}
 	
 	public long getValue(String str){
@@ -63,20 +80,28 @@ public class AppPlaceHistoryMapper implements PlaceHistoryMapper {
 	
 	@Override
 	public String getToken(Place place) {
-		String token = placeHistoryMapper.getToken(place);
-		if(token != null && token.contains(COLON)){
-			if (token.endsWith(COLON)) {
-				token = token.replace(COLON, "");
-	        }else {
-	        	token = token.replace(COLON, "");
-	        }
-			return token;
-		}
-		if (place != null && place instanceof ContactPlace) {
-			return ((ContactPlace)place).getToken();
-		}
-		else {
-			return ((HomePlace)place).getToken();
-		}
+	    if (place instanceof ContactPlace) {
+	        return ((ContactPlace)place).getToken();
+	    }
+	    if (place instanceof LiteraturePlace) {
+	        return ((LiteraturePlace)place).getToken();
+	    }
+	    if (place instanceof SubjectPlace) {
+	        return ((SubjectPlace)place).getSubjectToken();
+	    }
+	    if (place instanceof CoursePlace) {
+	        CoursePlace cp = (CoursePlace) place;
+	        return cp.getSubjectToken() + DELIMITER + cp.getCourseToken();
+	    }
+	    if (place instanceof HomePlace) {
+	        return ((HomePlace)place).getToken();
+	    }
+        if (place instanceof UploadPlace) { // Thêm dòng này
+            return ((UploadPlace)place).getToken();
+        }
+        if (place instanceof DownloadPlace) { // Thêm dòng này
+            return ((DownloadPlace)place).getToken();
+        }
+        return "";
 	}
 }

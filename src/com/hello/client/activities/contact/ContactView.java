@@ -1,16 +1,9 @@
-package com.hello.client.activities.contact;
+package com.hello.client.activities.home;
 
-import org.gwtbootstrap3.client.ui.Button;
-
+import java.util.List;
+import com.hello.shared.model.Course;
 import com.hello.client.activities.basic.BasicView;
-import com.hello.shared.model.User;
 
 public interface ContactView extends BasicView {
-
-	void showContact(User user);
-
-	Button getBtnBack();
-
-	Button getBtnEvent();
-
+    void setCourses(List<Course> courses);
 }

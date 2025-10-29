@@ -1,24 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://java.sun.com/xml/ns/javaee 
-              http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
-         version="2.5"
-         xmlns="http://java.sun.com/xml/ns/javaee">
+             http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
+         version="2.5">
 
-  <!-- Servlets -->
+  <!-- Servlet cho GreetingService -->
   <servlet>
-    <servlet-name>greetServlet</servlet-name>
+    <servlet-name>GreetingService</servlet-name>
     <servlet-class>com.hello.server.GreetingServiceImpl</servlet-class>
   </servlet>
-  
+
   <servlet-mapping>
-    <servlet-name>greetServlet</servlet-name>
+    <servlet-name>GreetingService</servlet-name>
     <url-pattern>/gwt_basic/greet</url-pattern>
   </servlet-mapping>
+
+  <!-- Servlet cho CourseService -->
+  <servlet>
+    <servlet-name>CourseService</servlet-name>
+    <servlet-class>com.hello.server.CourseServiceImpl</servlet-class>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>CourseService</servlet-name>
+    <url-pattern>/gwt_basic/course</url-pattern>
+  </servlet-mapping>
   
-  <!-- Default page to serve -->
+	<servlet>
+	    <servlet-name>SubjectService</servlet-name>
+	    <servlet-class>com.hello.server.SubjectServiceImpl</servlet-class>
+	</servlet>
+	<servlet-mapping>
+	    <servlet-name>SubjectService</servlet-name>
+	    <url-pattern>/gwt_basic/subject</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+	    <servlet-name>studentService</servlet-name>
+	    <servlet-class>com.hello.server.StudentServiceImpl</servlet-class>
+	</servlet>
+	<servlet-mapping>
+	    <servlet-name>studentService</servlet-name>
+	    <url-pattern>/gwt_basic/student</url-pattern>
+	</servlet-mapping>
+
+	<servlet>
+	    <servlet-name>teacherService</servlet-name>
+	    <servlet-class>com.hello.server.TeacherServiceImpl</servlet-class>
+	</servlet>
+	<servlet-mapping>
+	    <servlet-name>teacherService</servlet-name>
+	    <url-pattern>/gwt_basic/teacher</url-pattern>
+	</servlet-mapping>
+		
+	<servlet>
+	    <servlet-name>ProvinceService</servlet-name>
+	    <servlet-class>com.hello.server.ProvinceServiceImpl</servlet-class>
+	</servlet>
+	<servlet-mapping>
+	    <servlet-name>ProvinceService</servlet-name>
+	    <url-pattern>/gwt_basic/province</url-pattern>
+	</servlet-mapping>
+	
+	
+	<servlet>
+	    <servlet-name>ReflectionService</servlet-name>
+	    <servlet-class>com.hello.server.ReflectionServiceImpl</servlet-class>
+	</servlet>
+	<servlet-mapping>
+	    <servlet-name>ReflectionService</servlet-name>
+	    <url-pattern>/gwt_basic/reflection</url-pattern>
+	</servlet-mapping>
+
   <welcome-file-list>
     <welcome-file>index.html</welcome-file>
   </welcome-file-list>
-
 </web-app>
